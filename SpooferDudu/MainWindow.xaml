@@ -1,0 +1,140 @@
+﻿<Window x:Class="SpooferDudu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hardware Spoofer - Estudo" Width="900" SizeToContent="Height" 
+        Background="#121212" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="100"/>
+        </Style>
+        <Style x:Key="ValueStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+        </Style>
+        <Style x:Key="StatusIconStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="SPOOFING MODULES" Foreground="White" FontSize="18" HorizontalAlignment="Center" Opacity="0.8" Margin="0,0,0,30"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <TextBlock Text="ATUAL" Foreground="#00FF41" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                <ItemsControl x:Name="listDisks">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="{Binding StatusIcon}" Foreground="{Binding StatusColor}" Visibility="{Binding StatusVisibility}" Style="{StaticResource StatusIconStyle}"/>
+                                <TextBlock Text="{Binding Label}" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                                <TextBox Text="{Binding SerialHash}" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stMB" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Motherboard:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtMotherboard" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stUUID" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Smbios UUID:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtUUID" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stChassis" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Chassis:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtChassis" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stBios" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Bios:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtBios" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stCpu" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Cpu:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtCpu" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock x:Name="stMac" Text="⌛" Visibility="Hidden" Foreground="Yellow" Style="{StaticResource StatusIconStyle}"/>
+                        <TextBlock Text="Mac:" Style="{StaticResource LabelStyle}" Foreground="Gray"/>
+                        <TextBox x:Name="txtMac" Style="{StaticResource ValueStyle}" Foreground="White"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                <TextBlock Text="PRÉVIA (NOVO)" Foreground="#FF4141" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,15"/>
+                <ItemsControl x:Name="listDisksPreview">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="{Binding Label}" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                                <TextBox Text="{Binding SerialHash}" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Motherboard:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preMotherboard" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Smbios UUID:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preUUID" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Chassis:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preChassis" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Bios:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preBios" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Cpu:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preCpu" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="Mac:" Style="{StaticResource LabelStyle}" Foreground="#55FF4141"/>
+                        <TextBox x:Name="preMac" Style="{StaticResource ValueStyle}" Foreground="#FF4141"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,30,0,0">
+            <Button Content="GERAR PRÉVIA" Height="40" Background="#1E1E1E" Foreground="White" Click="btnPreview_Click"/>
+            <Button x:Name="btnSpoofar" Content="SPOOFAR" IsEnabled="False" Opacity="0.3" Height="45" Background="#FF4141" Foreground="White" FontWeight="Bold" Margin="0,10,0,0" Click="btnSpoof_Click"/>
+            <Button Content="Salvar Seriais Atuais" Height="30" Background="Transparent" Foreground="Gray" BorderThickness="0" Margin="0,10,0,0" Click="btnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
